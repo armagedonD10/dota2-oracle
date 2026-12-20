@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="ru">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta
+			name="description"
+			content="Найдите врагов по нику в Dota 2: сайт сам определяет их профили Dotabuff и с помощью нейросети предсказывает, каких героев они вероятнее всего возьмут в следующем матче."
+		/>
+		<title>Dota 2 Draft Oracle — поиск врагов по нику в Dota 2 и прогноз пиков по Dotabuff</title>
+		<link rel="stylesheet" href="css/styles.css" />
+	</head>
+	<body>
+		<div class="bg-glow" aria-hidden="true"></div>
+
+		<header class="site-header">
+			<div class="wrap header-inner">
+				<a class="brand" href="#top" aria-label="Dota 2 Draft Oracle — на главную">
+					<span class="brand-mark" aria-hidden="true">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+							<path d="M12 2.5 4.5 5.6v5.7c0 4.8 3.1 8.4 7.5 10.2 4.4-1.8 7.5-5.4 7.5-10.2V5.6L12 2.5Z" />
+							<path d="M8.3 11.8 10.8 14.3 15.8 9.2" />
+						</svg>
+					</span>
+					<span class="brand-text">
+						<span class="brand-title">DOTA 2 <b>DRAFT ORACLE</b></span>
+						<span class="brand-sub">Поиск врагов в Dota 2 и прогноз пиков по Dotabuff</span>
+					</span>
+				</a>
+				<nav class="header-nav" aria-label="Навигация">
+					<a href="#analyze">Анализ</a>
+					<a href="#how">Как это работает</a>
+				</nav>
+			</div>
+		</header>
+
+		<main id="top" class="wrap">
+			<section class="hero">
+				<div class="hero-copy">
+					<div class="eyebrow">DRAFT PREDICTION · DOTA 2</div>
+					<h1>Узнай, кого возьмут враги, <span>до начала драфта</span></h1>
+					<p>
+						Введите ники врагов — сайт сам найдёт их в базе игроков Dota 2, определит профили Dotabuff
+						и обучит нейросеть на истории каждого. Она изучит пул героев, винрейты и последние матчи
+						и оценит вероятность каждого пика.
+					</p>
+					<div class="hero-stats">
+						<div>
+							<b>Авто</b>
+							<span>автопоиск Dotabuff</span>
+						</div>
+						<div>
+							<b data-hero-count>128</b>
+							<span>героев в каталоге</span>
+						</div>
+						<div>
+							<b>120</b>
+							<span>последних матчей</span>
+						</div>
+						<div>
+							<b>MLP</b>
+							<span>обучается в браузере</span>
+						</div>
+					</div>
+				</div>
+
+				<div class="hero-art" aria-hidden="true">
+					<div class="art-halo"></div>
+					<div class="draft-card">
+						<div class="draft-head">
+							<span class="draft-dot"></span>
+							<span>ПРОГНОЗ ПИКОВ</span>
+							<span class="draft-live">MLP · LIVE</span>
+						</div>
+						<div class="draft-rows">
+							<div class="draft-row">
+								<span class="draft-hero">
+									<img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/invoker.png" alt="" loading="lazy" />
+								</span>
+								<div class="draft-row-main">
+									<div class="draft-row-top"><b>Invoker</b><span>38%</span></div>
+									<div class="draft-bar"><i style="width: 38%"></i></div>
+								</div>
+							</div>
+							<div class="draft-row">
+								<span class="draft-hero">
+									<img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/pudge.png" alt="" loading="lazy" />
+								</span>
+								<div class="draft-row-main">
+									<div class="draft-row-top"><b>Pudge</b><span>27%</span></div>
+									<div class="draft-bar"><i style="width: 27%"></i></div>
+								</div>
+							</div>
+							<div class="draft-row">
+								<span class="draft-hero">
+									<img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/juggernaut.png" alt="" loading="lazy" />
+								</span>
+								<div class="draft-row-main">
+									<div class="draft-row-top"><b>Juggernaut</b><span>21%</span></div>
+									<div class="draft-bar"><i style="width: 21%"></i></div>
+								</div>
+							</div>
+							<div class="draft-row">
+								<span class="draft-hero">
+									<img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/crystal_maiden.png" alt="" loading="lazy" />
+								</span>
+								<div class="draft-row-main">
+									<div class="draft-row-top"><b>Crystal Maiden</b><span>14%</span></div>
+									<div class="draft-bar"><i style="width: 14%"></i></div>
+								</div>
+							</div>
+						</div>
+						<div class="draft-foot">
+							<span>Вероятность пика</span>
+							<span>по 120 матчам</span>
+						</div>
+					</div>
+					<div class="float-chip float-chip-a"><i class="chip-dot"></i> MLP 12→14→1</div>
+					<div class="float-chip float-chip-b">128 героев</div>
+				</div>
+			</section>
+
+			<section class="panel input-panel" id="analyze">
+				<div class="panel-head">
+					<div>
+						<div class="panel-kicker">ШАГ 1</div>
+						<h2>Найдите врагов в Dota 2</h2>
+						<p class="panel-desc">
+							Введите ник — сайт сам найдёт игрока в базе Dota 2, определит его профиль Dotabuff и
+							добавит в список врагов. Ссылки и ID тоже можно указать вручную.
+						</p>
+					</div>
+					<button type="button" class="btn btn-ghost" id="demoBtn">
+						<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+							<path d="M5 3v4M3 5h4M6 17v4M4 19h4M13 3l2.5 6.5L22 12l-6.5 2.5L13 21l-2.5-6.5L4 12l6.5-2.5L13 3Z" />
+						</svg>
+						Демо на про-игроках
+					</button>
+				</div>
+
+				<div class="dota-search" id="dotaSearch">
+					<div class="dota-search-head">
+						<span class="dota-live-badge"><i class="dota-live-dot"></i> Dota 2 · поиск игроков</span>
+						<span class="dota-search-hint">Ник → профиль в Dota 2 → ссылка на Dotabuff</span>
+					</div>
+					<div class="search-bar">
+						<div class="search-input-shell">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+								<circle cx="11" cy="11" r="7" />
+								<path d="m20 20-3.6-3.6" />
+							</svg>
+							<input
+								type="search"
+								id="nickInput"
+								placeholder="Ник в Dota 2 — например, Yatoro, s1mple или LamaL"
+								autocomplete="off"
+								spellcheck="false"
+								maxlength="64"
+								aria-label="Ник игрока в Dota 2"
+							/>
+						</div>
+						<button type="button" class="btn btn-primary" id="nickSearchBtn">
+							<span class="spinner btn-spinner hidden" id="nickSearchSpinner" aria-hidden="true"></span>
+							<svg id="nickSearchIcon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+								<circle cx="11" cy="11" r="7" />
+								<path d="m20 20-3.6-3.6" />
+							</svg>
+							<span id="nickSearchLabel">Найти в Dota 2</span>
+						</button>
+					</div>
+					<div class="nick-chips" id="nickChips">
+						<span class="nick-chips-label">Популярные запросы:</span>
+						<button type="button" class="nick-chip" data-nick="Yatoro">Yatoro</button>
+						<button type="button" class="nick-chip" data-nick="s1mple">s1mple</button>
+						<button type="button" class="nick-chip" data-nick="LamaL">LamaL</button>
+						<button type="button" class="nick-chip" data-nick="Collapse">Collapse</button>
+						<button type="button" class="nick-chip" data-nick="Dendi">Dendi</button>
+					</div>
+					<div id="searchStatus" class="search-status hidden" role="status" aria-live="polite"></div>
+					<div id="searchResults" class="search-results hidden" aria-live="polite"></div>
+				</div>
+
+				<div class="or-divider"><span>или вручную — ссылка Dotabuff, SteamID64 или числовой ID</span></div>
+
+				<div id="playersList" class="players-list"></div>
+
+				<div class="input-actions">
+					<button type="button" class="btn btn-ghost" id="addPlayerBtn">
+						<span class="btn-plus">+</span> Добавить врага
+					</button>
+					<div class="input-actions-right">
+						<span class="limit-note" id="limitNote">1 / 5</span>
+						<button type="button" class="btn btn-primary btn-lg" id="analyzeBtn">
+							<svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
+								<path d="M13 2 4.5 13.2h5.2L9.8 22l8.7-11.4h-5.2L13 2Z" />
+							</svg>
+							<span id="analyzeBtnLabel">Анализировать драфт</span>
+						</button>
+					</div>
+				</div>
+
+				<div id="formError" class="form-error hidden" role="alert"></div>
+
+				<div class="input-note">
+					<span>Поиск по базе игроков Dota 2 и данные матчей — публичный API OpenDota. Профиль Dotabuff определяется автоматически по account ID.</span>
+					<button type="button" class="link-btn" id="apiKeyToggle">API-ключ OpenDota</button>
+				</div>
+
+				<div class="api-key-row hidden" id="apiKeyRow">
+					<input
+						type="password"
+						id="apiKeyInput"
+						placeholder="Необязательно — увеличивает лимит запросов"
+						autocomplete="off"
+						spellcheck="false"
+					/>
+					<button type="button" class="btn btn-ghost btn-small" id="apiKeySave">Сохранить</button>
+				</div>
+			</section>
+
+			<section class="panel progress-panel hidden" id="progressPanel" aria-live="polite">
+				<div class="progress-head">
+					<div>
+						<div class="panel-kicker">АНАЛИЗ</div>
+						<h2 id="progressTitle">Загружаем данные и обучаем нейросеть…</h2>
+					</div>
+					<span class="spinner spinner-lg" aria-hidden="true"></span>
+				</div>
+				<div id="progressRows" class="progress-rows"></div>
+			</section>
+
+			<section id="results" class="results hidden">
+				<div class="results-head">
+					<div>
+						<div class="panel-kicker">РЕЗУЛЬТАТ</div>
+						<h2>Прогноз драфта <span id="demoBadge" class="badge hidden">ДЕМО</span></h2>
+						<p id="resultsSubtitle" class="panel-desc"></p>
+					</div>
+					<button type="button" class="btn btn-ghost btn-small" id="reanalyzeBtn">
+						<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+							<path d="M21 12a9 9 0 1 1-2.6-6.4M21 3v6h-6" />
+						</svg>
+						Обновить
+					</button>
+				</div>
+
+				<div id="summary" class="summary-grid"></div>
+				<div id="teamPanel" class="panel team-panel"></div>
+
+				<div class="section-title">
+					<div>
+						<h2>Прогноз по игрокам</h2>
+						<p>Топ-5 героев, которых вероятнее всего возьмёт каждый враг.</p>
+					</div>
+				</div>
+				<div id="playerCards" class="player-grid"></div>
+				<div id="errorBox" class="error-box hidden"></div>
+			</section>
+
+			<section class="panel how-panel" id="how">
+				<div class="panel-kicker">ПОД КАПОТОМ</div>
+				<h2>Как нейросеть предсказывает пики</h2>
+				<div class="how-grid">
+					<article class="how-card">
+						<div class="how-num">01</div>
+						<h3>Поиск в Dota 2</h3>
+						<p>
+							Вы вводите ник — сайт ищет игрока в базе Dota 2 через OpenDota, сам определяет его
+							профиль Dotabuff и загружает последние 120 матчей и статистику по героям.
+						</p>
+					</article>
+					<article class="how-card">
+						<div class="how-num">02</div>
+						<h3>12 признаков героя</h3>
+						<p>
+							Для каждого из 128 героев считаются доля в пуле игрока, сглаженный винрейт, частота
+							в последних 20 матчах, свежесть пика, винрейт за 20 игр, атрибут, роли и тип атаки.
+						</p>
+					</article>
+					<article class="how-card">
+						<div class="how-num">03</div>
+						<h3>Обучение MLP</h3>
+						<p>
+							Нейросеть 12→14→1 обучается прямо в браузере на хронологии матчей: для каждого матча
+							взятый герой — положительный пример, восемь случайных героев — отрицательные. Всего
+							130 эпох SGD с импульсом.
+						</p>
+					</article>
+					<article class="how-card">
+						<div class="how-num">04</div>
+						<h3>Ансамбль и команда</h3>
+						<p>
+							Прогноз сети смешивается с эвристикой пула и нормализуется в вероятности. Для всей
+							команды считается шанс, что хотя бы один враг возьмёт героя: 1 − Π(1 − pᵢ). Самые
+							вероятные герои становятся кандидатами на бан.
+						</p>
+					</article>
+				</div>
+				<div class="how-note">
+					<strong>Важно:</strong> это вероятностный прогноз, а не гарантия. Модель не знает о текущем
+					драфте, мете патча и договорённостях команды. Используйте результат как подсказку для банов и
+					подготовки к игре. Все вычисления происходят в вашем браузере.
+				</div>
+			</section>
+		</main>
+
+		<footer class="site-footer">
+			<div class="wrap footer-inner">
+				<span>Dota 2 — торговая марка Valve Corporation. Сайт не аффилирован с Valve.</span>
+				<span>Данные: OpenDota API (Dota 2) · профили Dotabuff определяются автоматически</span>
+			</div>
+		</footer>
+
+		<div id="toast" class="toast hidden" role="status"></div>
+
+		<script src="js/heroes.js"></script>
+		<script src="js/hero-ru.js"></script>
+		<script src="js/model.js"></script>
+		<script src="js/predictor.js"></script>
+		<script src="js/opendota.js"></script>
+		<script src="js/demo-data.js"></script>
+		<script src="js/app.js"></script>
+	</body>
+</html>
